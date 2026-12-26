@@ -1,29 +1,91 @@
 // Set this to the studio's actual address to enable email drafts.
 const inquiryEmail = "Josephdonkoh100@gmail.com";
 const projects = [
-  {name:"Kinetic", category:"Identity", image:"kinetic", alt:"Cobalt Kinetic stationery and branding mockups", description:"A visual identity concept for a movement-led brand. Bold type and a tight cobalt palette give the system energy across stationery and digital touchpoints.", deliverables:"Wordmark, typography and color system, stationery, brand guidelines."},
-  {name:"Sunroom", category:"Packaging", image:"sunroom", alt:"Orange Sunroom beverage packaging", description:"A beverage packaging concept built around the warmth and brightness of a sunny afternoon. High-contrast lettering keeps the flavor name readable at a glance.", deliverables:"Packaging concept, can artwork, color system, product mockups."},
-  {name:"After Hours", category:"Editorial", image:"after-hours", alt:"Lavender After Hours event poster", description:"A poster concept for an underground music program. Oversized type gives the event a recognizable visual presence across print and social formats.", deliverables:"Art direction, poster design, digital campaign artwork."},
-  {name:"Common Ground", category:"Editorial", image:"common-ground", alt:"Common Ground magazine on a green backdrop", description:"An independent publication concept exploring the places people share. A restrained typographic hierarchy gives photography and long-form stories room to breathe.", deliverables:"Cover design, editorial grid, typography, sample spreads."}
+  {
+    name: "Kinetic",
+    category: "Identity",
+    image: "kinetic",
+    alt: "Cobalt Kinetic stationery and branding mockups",
+    description: "A visual identity concept for a movement-led brand. Bold type and a tight cobalt palette give the system energy across stationery and digital touchpoints.",
+    deliverables: "Wordmark, typography and color system, stationery, brand guidelines.",
+    details: [
+      {image: "kinetic-stationery", alt: "Black Kinetic wordmark on a cobalt business card beside a button-and-string envelope", caption: "Business card and envelope"},
+      {image: "kinetic-guidelines", alt: "Open cobalt Kinetic brand guidelines with sweeping arcs across the spread", caption: "Brand guidelines spread"},
+    ],
+  },
+  {
+    name: "Sunroom",
+    category: "Packaging",
+    image: "sunroom",
+    alt: "Orange Sunroom beverage packaging",
+    description: "A beverage packaging concept built around the warmth and brightness of a sunny afternoon. High-contrast lettering keeps the flavor name readable at a glance.",
+    deliverables: "Packaging concept, can artwork, color system, product mockups.",
+    details: [
+      {image: "sunroom-can-detail", alt: "Orange Sunroom can with cream lettering and a half-sun symbol in direct light", caption: "Can lettering and half-sun mark"},
+      {image: "sunroom-four-pack", alt: "Sunroom orange four-pack carton and matching citrus soda can", caption: "Four-pack carton mockup"},
+    ],
+  },
+  {
+    name: "After Hours",
+    category: "Editorial",
+    image: "after-hours",
+    alt: "Lavender After Hours event poster",
+    description: "A poster concept for an underground music program. Oversized type gives the event a recognizable visual presence across print and social formats.",
+    deliverables: "Art direction, poster design, digital campaign artwork.",
+    details: [
+      {image: "after-hours-poster-detail", alt: "Close-up of the bold black After Hours headline on folded lavender paper", caption: "Poster typography and print detail"},
+      {image: "after-hours-flyers", alt: "Overlapping lavender After Hours flyers with black type and purple crowd imagery", caption: "Event flyer mockups"},
+    ],
+  },
+  {
+    name: "Common Ground",
+    category: "Editorial",
+    image: "common-ground",
+    alt: "Common Ground magazine on a green backdrop",
+    description: "An independent publication concept exploring the places people share. A restrained typographic hierarchy gives photography and long-form stories room to breathe.",
+    deliverables: "Cover design, editorial grid, typography, sample spreads.",
+    details: [
+      {image: "common-ground-spread", alt: "Open Common Ground magazine with a black-and-white pine landscape opposite an editorial page", caption: "Interior editorial spread"},
+      {image: "common-ground-print", alt: "Two Common Ground magazines and a photographic insert on a dark green surface", caption: "Printed covers and photographic insert"},
+    ],
+  },
 ];
 function initializePortfolio(gallery) {
   const dialog = document.querySelector("#project-dialog");
-  const projectImage = document.querySelector("#project-image");
+  const photos = dialog.querySelector("#project-photos");
 
   for (const project of projects) {
     const button = document.createElement("button");
     button.className = "project";
     button.dataset.category = project.category.toLowerCase();
     button.type = "button";
+    button.setAttribute("aria-haspopup", "dialog");
     button.innerHTML = `<span class="picture"><img src="assets/${project.image}.webp" alt="${project.alt}" loading="lazy"></span><span class="project-info"><span class="project-name">${project.name}</span><span class="project-category">${project.category}</span><span class="arrow" aria-hidden="true">↗</span></span>`;
     button.addEventListener("click", () => {
-      projectImage.src = `assets/${project.image}.webp`;
-      projectImage.alt = project.alt;
-      document.querySelector("#project-title").textContent = project.name;
-      document.querySelector("#project-kind").textContent = `${project.category} · Concept project`;
-      document.querySelector("#project-description").textContent = project.description;
-      document.querySelector("#project-deliverables").textContent = project.deliverables;
+      dialog.querySelector("#project-title").textContent = project.name;
+      dialog.querySelector("#project-kind").textContent = `${project.category} · Concept project`;
+      dialog.querySelector("#project-description").textContent = project.description;
+      dialog.querySelector("#project-deliverables").textContent = project.deliverables;
+      photos.replaceChildren(...[project, ...project.details].map((photo, index) => {
+        const figure = document.createElement("figure");
+        const image = document.createElement("img");
+        const cover = index === 0;
+        image.alt = photo.alt;
+        image.width = cover ? 768 : 1200;
+        image.height = cover ? 512 : 600;
+        image.loading = cover ? "eager" : "lazy";
+        image.decoding = "async";
+        image.src = `assets/${photo.image}.webp`;
+        figure.append(image);
+        if (photo.caption) {
+          const caption = document.createElement("figcaption");
+          caption.textContent = photo.caption;
+          figure.append(caption);
+        }
+        return figure;
+      }));
       dialog.showModal();
+      dialog.scrollTop = 0;
     });
     gallery.append(button);
   }

@@ -65,12 +65,16 @@
   <div class="projects" id="projects"></div>
   <noscript><p>You can browse the studio’s work on Behance using the link above.</p></noscript>
   <dialog id="project-dialog" aria-labelledby="project-title">
-    <button class="close" type="button" aria-label="Close case study" autofocus>×</button>
-    <img id="project-image" alt="">
+    <div class="dialog-heading">
+      <div>
+        <p class="eyebrow" id="project-kind"></p>
+        <h2 id="project-title"></h2>
+      </div>
+      <button class="close" type="button" aria-label="Close case study" autofocus>×</button>
+    </div>
+    <p class="dialog-copy" id="project-description"></p>
+    <div class="project-photos" id="project-photos"></div>
     <div class="dialog-copy">
-      <p class="eyebrow" id="project-kind"></p>
-      <h2 id="project-title"></h2>
-      <p id="project-description"></p>
       <h3>Deliverables</h3>
       <p id="project-deliverables"></p>
     </div>

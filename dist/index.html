@@ -99,7 +99,22 @@
   <h3 class="home-concepts-title">Concept studies<span class="accent">.</span></h3>
   <div class="filters" aria-label="Filter projects"><button aria-pressed="true" data-filter="all">All work</button><button aria-pressed="false" data-filter="identity">Identity</button><button aria-pressed="false" data-filter="packaging">Packaging</button><button aria-pressed="false" data-filter="editorial">Editorial</button></div>
   <div class="projects" id="projects"></div>
-  <dialog id="project-dialog" aria-labelledby="project-title"><button class="close" type="button" aria-label="Close case study" autofocus>×</button><img id="project-image" alt=""><div class="dialog-copy"><p class="eyebrow" id="project-kind"></p><h2 id="project-title"></h2><p id="project-description"></p><h3>Deliverables</h3><p id="project-deliverables"></p><a class="button dark" href="#contact">Discuss a similar project ↗</a></div></dialog>
+  <dialog id="project-dialog" aria-labelledby="project-title">
+    <div class="dialog-heading">
+      <div>
+        <p class="eyebrow" id="project-kind"></p>
+        <h2 id="project-title"></h2>
+      </div>
+      <button class="close" type="button" aria-label="Close case study" autofocus>×</button>
+    </div>
+    <p class="dialog-copy" id="project-description"></p>
+    <div class="project-photos" id="project-photos"></div>
+    <div class="dialog-copy">
+      <h3>Deliverables</h3>
+      <p id="project-deliverables"></p>
+      <a class="button dark" href="#contact">Discuss a similar project ↗</a>
+    </div>
+  </dialog>
 </section>
 <section class="section services" id="services"><div class="wrap">
   <p class="eyebrow section-label">Services</p><h2>What we do<span class="accent">.</span></h2>
