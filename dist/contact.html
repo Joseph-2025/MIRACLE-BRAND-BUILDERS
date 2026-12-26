@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Contact Formshift Studio to discuss a project, arrange a meeting, or pay an agreed amount through PayPal.">
+  <meta name="theme-color" content="#131313">
+  <title>Contact &amp; Location | Formshift Studio</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="studio.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="header">
+  <div class="wrap bar">
+    <a class="logo" href="/" aria-label="Formshift Studio home"><span aria-hidden="true">✳</span> FORMSHIFT<span class="dot">.</span></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="navigation">Menu</button>
+    <nav id="navigation" aria-label="Main navigation">
+      <a href="/portfolio">Portfolio</a>
+      <a href="/services">Services</a>
+      <a href="/about">About Us</a>
+      <a href="/contact" class="mobile-contact-link" aria-current="page">Contact &amp; Location</a>
+    </nav>
+    <a class="top-link" href="/contact" aria-current="page">Contact &amp; Location <span aria-hidden="true">↗</span></a>
+  </div>
+</header>
+<main id="main">
+<section class="page-heading">
+  <div class="wrap">
+    <h1 class="page-title">Contact &amp; Location<span>.</span></h1>
+    <p class="page-intro">Tell us about your project or get in touch to arrange a meeting.</p>
+    <a class="button lime page-action" href="/consultation">Request a consultation</a>
+  </div>
+</section>
+<div class="section wrap contact-page-grid">
+  <section class="contact contact-panel" id="inquiry-section" aria-labelledby="inquiry-title">
+    <h2 id="inquiry-title">Start a project<span>.</span></h2>
+    <p>Share what you need help with and when you need it.</p>
+    <form id="inquiry" method="post" data-email-draft>
+      <p class="quote-context" hidden></p>
+      <input type="hidden" name="package" value="">
+      <div class="fields">
+        <label>Your name<input name="name" autocomplete="name" maxlength="120" required></label>
+        <label>Email address<input name="email" type="email" autocomplete="email" maxlength="254" required></label>
+      </div>
+      <div class="fields">
+        <label>Service
+          <select name="service" required>
+            <option value="">Select a service</option>
+            <optgroup label="Design &amp; Web">
+              <option>Brand identity</option>
+              <option>Packaging</option>
+              <option>Editorial &amp; print</option>
+              <option>Digital design</option>
+              <option>Website Design and Development</option>
+            </optgroup>
+            <optgroup label="IT Support &amp; Networking">
+              <option>Network Design &amp; Installation</option>
+              <option>Software Support &amp; Troubleshooting</option>
+              <option>Hardware Repair &amp; Installation</option>
+            </optgroup>
+            <option>Multiple services</option>
+            <option>Something else</option>
+          </select>
+        </label>
+        <label>Preferred timeline <small>(optional)</small><input name="timeline" maxlength="120" placeholder="e.g. This week"></label>
+      </div>
+      <label>Project details<textarea name="details" rows="5" maxlength="4000" required></textarea></label>
+      <button class="button lime" id="inquiry-button" type="submit" disabled>Download inquiry draft <span aria-hidden="true">↓</span></button>
+      <p class="form-note" id="inquiry-note">The form prepares a draft of your inquiry.</p>
+      <p id="form-status" role="status"></p>
+      <noscript><p class="form-note">Use the email address on this page to contact the studio.</p></noscript>
+    </form>
+  </section>
+  <aside class="contact-details" aria-label="Studio contact details and payments">
+    <section>
+      <h2>Contact details</h2>
+      <dl class="contact-methods">
+        <div>
+          <dt>Email</dt>
+          <dd><a class="portfolio-link" href="mailto:Josephdonkoh100@gmail.com">Josephdonkoh100@gmail.com</a></dd>
+        </div>
+        <div>
+          <dt>Business phone</dt>
+          <dd><a class="portfolio-link" href="tel:+447901964293">07901 964293</a></dd>
+        </div>
+      </dl>
+    </section>
+    <section id="payments" aria-labelledby="payments-title">
+      <h2 id="payments-title">Pay for a service</h2>
+      <p>Pay an agreed deposit or balance. Enter the GBP amount from your quote on PayPal and include your project name or reference in the payment note.</p>
+      <a class="button lime payment-link" href="https://paypal.me/josephdonkoh">Pay with PayPal</a>
+    </section>
+    <section id="location">
+      <h2>Location &amp; meetings</h2>
+      <address class="studio-address">Flat 6, Antony Grey Court<br>London NW3 2AZ<br>United Kingdom</address>
+      <p>Get in touch to arrange an in-person meeting or a video call.</p>
+      <div class="location-links">
+        <a class="portfolio-link" href="https://www.google.com/maps/dir/?api=1&amp;destination=Flat%206%2C%20Antony%20Grey%20Court%2C%20London%20NW3%202AZ%2C%20United%20Kingdom">Get directions <span aria-hidden="true">↗</span></a>
+        <a class="portfolio-link" href="mailto:Josephdonkoh100@gmail.com?subject=Meeting%20with%20Formshift%20Studio">Arrange a meeting <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </aside>
+</div>
+</main>
+<footer>
+  <div class="wrap footer">
+    <a class="logo" href="/" aria-label="Formshift Studio home"><span aria-hidden="true">✳</span> FORMSHIFT<span class="dot">.</span></a>
+    <span>© Formshift Studio</span>
+    <a href="#main">Back to top ↑</a>
+  </div>
+</footer>
+</body>
+</html>
