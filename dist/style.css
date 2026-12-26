@@ -528,6 +528,55 @@
   line-height: 1;
   margin-top: clamp(44px, 6vw, 78px);
 }
+.home-clients {
+  background: #eceee6;
+  padding-block: clamp(40px, 5.5vw, 72px);
+}
+.home-clients-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: clamp(22px, 4vw, 52px);
+}
+.home-clients-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.home-clients-list a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  height: 100%;
+  padding: clamp(16px, 2.4vw, 26px);
+  background: var(--paper);
+  border: 1px solid #dce0d3;
+}
+.home-clients-list a:hover { border-color: var(--blue); }
+.home-clients-list strong {
+  font: 700 clamp(22px, 2.1vw, 30px)/1.12 var(--display);
+  letter-spacing: -.045em;
+}
+.home-clients-list span {
+  color: #3028b4;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.home-packages { background: #eeedf8; }
+.home-packages .package-price {
+  font-size: clamp(22px, 2.6vw, 32px);
+  letter-spacing: -.04em;
+}
+@media (max-width: 850px) {
+  .home-clients-layout,
+  .home-packages .service-card-grid { grid-template-columns: 1fr; }
+}
 @media (max-width: 640px) {
+  .home-clients-list,
   .home-service-grid { grid-template-columns: 1fr; }
 }
